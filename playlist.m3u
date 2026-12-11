@@ -354,7 +354,7 @@ https://archive.org/download/20261114_20261114_0440/005-Videos%20XL%20FR%20%282%
 #EXTINF:-1 tvg-name="Videos XL FR (3)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",Videos XL FR (3)
 https://archive.org/download/20261114_20261114_0440/005-Videos%20XL%20FR%20%283%29.mp4
 #EXTINF:-1 tvg-name="Videos XL IT (1)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",Videos XL IT (1)
-https://archive.org/download/20261114_20261114_0440/006-Videos%20XL%20IT%20%281%29.mkv
+https://archive.org/download/20261114_20261114_0440/006-Videos%20XL%20IT%20%281%29.mp4
 #EXTINF:-1 tvg-name="Videos XL IT (2)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",Videos XL IT (2)
 https://archive.org/download/20261114_20261114_0440/006-Videos%20XL%20IT%20%282%29.mp4
 #EXTINF:-1 tvg-name="Videos XL ES (1)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",Videos XL ES (1)
@@ -507,20 +507,6 @@ https://archive.org/download/20261114_20261114_0440/Videos%20XL%20%282223%29.mp4
 https://archive.org/download/20261114_20261114_0440/Videos%20XL%20%282224%29.mp4
 #EXTINF:-1 tvg-name="Videos XL (3001)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",Videos XL (3001)
 https://archive.org/download/20261114_20261114_0440/Videos%20XL%20%283001%29.mp4
-#EXTINF:-1 tvg-name="Videos XL (3002)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",Videos XL (3002)
-https://archive.org/download/20261114_20261114_0440/Videos%20XL%20%283002%29.mp4
-#EXTINF:-1 tvg-name="Videos XL (3003)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",Videos XL (3003)
-https://archive.org/download/20261114_20261114_0440/Videos%20XL%20%283003%29.mp4
-#EXTINF:-1 tvg-name="Videos XL (3004)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",Videos XL (3004)
-https://archive.org/download/20261114_20261114_0440/Videos%20XL%20%283004%29.mp4
-#EXTINF:-1 tvg-name="Videos XL (3005)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",Videos XL (3005)
-https://archive.org/download/20261114_20261114_0440/Videos%20XL%20%283005%29.mp4
-#EXTINF:-1 tvg-name="Videos XL (3006)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",Videos XL (3006)
-https://archive.org/download/20261114_20261114_0440/Videos%20XL%20%283006%29.mp4
-#EXTINF:-1 tvg-name="Videos XL (3007)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",Videos XL (3007)
-https://archive.org/download/20261114_20261114_0440/Videos%20XL%20%283007%29.mp4
-#EXTINF:-1 tvg-name="Videos XL (3008)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",Videos XL (3008)
-https://archive.org/download/20261114_20261114_0440/Videos%20XL%20%283008%29.mp4
 #EXTINF:-1 tvg-name="Videos XL (4002)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",Videos XL (4002)
 https://archive.org/download/20261114_20261114_0440/Videos%20XL%20%284002%29.mp4
 #EXTINF:-1 tvg-name="Videos XL (4003)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",Videos XL (4003)
@@ -779,6 +765,74 @@ https://archive.org/download/20261114_20261114_0440/%D9%86%D9%87%D8%AC%20%D8%A7%
 https://archive.org/download/20261114_20261114_0440/%D9%88%D8%A7%D9%8A%20%D9%81%D8%A7%D9%8A%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%20%D8%A8%D9%83%20%D9%8A%D8%B1%D8%A7%D9%82%D8%A8%D9%83.mp4
 #EXTINF:-1 tvg-name="ي مصطفى محمود مقاطع قصيرة مجمعة" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",ي مصطفى محمود مقاطع قصيرة مجمعة
 https://archive.org/download/20261114_20261114_0440/%D9%8A%20%D9%85%D8%B5%D8%B7%D9%81%D9%89%20%D9%85%D8%AD%D9%85%D9%88%D8%AF%20%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D9%82%D8%B5%D9%8A%D8%B1%D8%A9%20%D9%85%D8%AC%D9%85%D8%B9%D8%A9.mkv
+#EXTINF:-1 tvg-name="يو (1)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (1)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%281%29.mp4
+#EXTINF:-1 tvg-name="يو (2)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (2)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%282%29.mp4
+#EXTINF:-1 tvg-name="يو (3)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (3)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%283%29.mp4
+#EXTINF:-1 tvg-name="يو (4)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (4)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%284%29.mp4
+#EXTINF:-1 tvg-name="يو (5)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (5)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%285%29.mp4
+#EXTINF:-1 tvg-name="يو (6)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (6)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%286%29.mp4
+#EXTINF:-1 tvg-name="يو (7)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (7)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%287%29.mp4
+#EXTINF:-1 tvg-name="يو (8)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (8)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%288%29.mp4
+#EXTINF:-1 tvg-name="يو (9)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (9)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%289%29.mp4
+#EXTINF:-1 tvg-name="يو (10)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (10)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2810%29.mp4
+#EXTINF:-1 tvg-name="يو (11)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (11)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2811%29.mp4
+#EXTINF:-1 tvg-name="يو (12)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (12)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2812%29.mp4
+#EXTINF:-1 tvg-name="يو (13)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (13)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2813%29.mp4
+#EXTINF:-1 tvg-name="يو (14)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (14)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2814%29.mp4
+#EXTINF:-1 tvg-name="يو (15)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (15)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2815%29.mp4
+#EXTINF:-1 tvg-name="يو (16)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (16)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2816%29.mp4
+#EXTINF:-1 tvg-name="يو (17)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (17)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2817%29.mp4
+#EXTINF:-1 tvg-name="يو (18)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (18)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2818%29.mp4
+#EXTINF:-1 tvg-name="يو (19)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (19)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2819%29.mp4
+#EXTINF:-1 tvg-name="يو (20)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (20)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2820%29.mp4
+#EXTINF:-1 tvg-name="يو (21)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (21)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2821%29.mp4
+#EXTINF:-1 tvg-name="يو (22)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (22)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2822%29.mp4
+#EXTINF:-1 tvg-name="يو (23)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (23)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2823%29.mp4
+#EXTINF:-1 tvg-name="يو (24)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (24)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2824%29.mp4
+#EXTINF:-1 tvg-name="يو (25)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (25)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2825%29.mp4
+#EXTINF:-1 tvg-name="يو (26)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (26)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2826%29.mp4
+#EXTINF:-1 tvg-name="يو (27)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (27)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2827%29.mp4
+#EXTINF:-1 tvg-name="يو (28)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (28)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2828%29.mp4
+#EXTINF:-1 tvg-name="يو (29)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (29)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2829%29.mp4
+#EXTINF:-1 tvg-name="يو (30)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (30)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2830%29.mp4
+#EXTINF:-1 tvg-name="يو (31)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (31)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2831%29.mp4
+#EXTINF:-1 tvg-name="يو (32)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (32)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2832%29.mp4
+#EXTINF:-1 tvg-name="يو (33)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (33)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2833%29.mp4
+#EXTINF:-1 tvg-name="يو (34)" tvg-logo="https://archive.org/services/img/20261114_20261114_0440" group-title="BXL",يو (34)
+https://archive.org/download/20261114_20261114_0440/%D9%8A%D9%88%20%2834%29.mp4
 #EXTINF:-1 tvg-name="COVID-19 Animation- What Happens If You Get Coronavirus" tvg-logo="https://archive.org/services/img/20260923_20260923_0149" group-title="علوم الحياة والأرض",COVID-19 Animation- What Happens If You Get Coronavirus
 https://archive.org/download/20260923_20260923_0149/1.%20COVID-19%20Animation-%20What%20Happens%20If%20You%20Get%20Coronavirus_.mp4
 #EXTINF:-1 tvg-name="DNA animation (2002-2014) by Drew Berry and Etsuko Uno wehi.tv #ScienceArt" tvg-logo="https://archive.org/services/img/20260923_20260923_0149" group-title="علوم الحياة والأرض",DNA animation (2002-2014) by Drew Berry and Etsuko Uno wehi.tv #ScienceArt
