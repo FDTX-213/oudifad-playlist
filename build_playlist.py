@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Build M3U playlist with multiple custom ordered groups."""
+"""
+Build M3U playlist with multiple custom ordered groups.
+"""
 import json
 import re
 import urllib.parse
@@ -19,7 +21,12 @@ SPECIAL_TITLES = {
     "روبن هود",
 }
 
-# المجموعة 1: الحياة الطبيعية والاجتماعية
+# قائمة نرتب ملفاتها حسب تاريخ الإضافة (mtime) — الجديدة في الآخر
+SORT_BY_MTIME_TITLES = {
+    "مكتبة الفلسفة وعلم النفس والإجتماع المرئية الخاصة بفؤاد الودودي",
+}
+
+# المجموعة 1 الحياة الطبيعية والاجتماعية
 NATURE_ORDER = [
     "الألعاب الأولمبية والرياضية",
     "تداريب كرة اليد",
@@ -37,7 +44,7 @@ NATURE_ORDER = [
     "أمطار وعواصف رعدية",
 ]
 
-# المجموعة 2: التاريخ والثقافة والفكر
+# المجموعة 2 التاريخ والثقافة والفكر
 HISTORY_ORDER = [
     "تعلم الرسم - بوب روس",
     "تعلم باحتراف الشطرنج مع لعبة الشطرنج ثلاثية الأبعاد",
@@ -71,7 +78,7 @@ HISTORY_ORDER = [
     "الفكر الإسلامي المعاصر",
 ]
 
-# المجموعة 3: المحتوى المغربي
+# المجموعة 3 المحتوى المغربي
 MOROCCAN_ORDER = [
     "التصوف العرفاني",
     "أغاني دينية شيعية للرادود باسم الكربلائي",
@@ -83,7 +90,7 @@ MOROCCAN_ORDER = [
     "أفلام ومسرحيات مغربية",
 ]
 
-# المجموعة 4: المحتوى الإسرائيلي والعبري
+# المجموعة 4 المحتوى الإسرائيلي والعبري
 ISRAELI_ORDER = [
     "تعلم العبرية مع داوود",
     "المنتخب الإسرائيلي النسوي لكرة اليد",
@@ -104,7 +111,7 @@ ISRAELI_ORDER = [
     "الكتاب المقدس - العهد الجديد",
 ]
 
-# المجموعة 5: الأغاني والأفلام
+# المجموعة 5 الأغاني والأفلام
 MIDDLE_ORDER = [
     "قداسة البابا تواضروس الثاني",
     "سفر المزامير وسفر يشوع بن سيراخ",
@@ -123,7 +130,7 @@ MIDDLE_ORDER = [
     "أغاني عربية خاصة بفؤاد الودودي",
 ]
 
-# المجموعة 6: الرسوم المتحركة
+# المجموعة 6 الرسوم المتحركة
 CARTOON_ORDER = [
     "مخلص صديق الحيوان",
     "ملحمة جلجامش",
@@ -153,7 +160,7 @@ CARTOON_ORDER = [
     "الحلقة الأولى من رسوم متحركة كلاسيكية",
 ]
 
-# المجموعة 7: القرآن الكريم (الأخيرة)
+# المجموعة 7 القرآن الكريم (الأخيرة)
 QURAN_ORDER = [
     "منوعات إسلامية",
     "الشيخ مؤيد الواعظ النعيمي",
@@ -178,26 +185,31 @@ AUDIO_EXTS = (".mp3", ".m4a", ".ogg", ".flac", ".wav", ".aac", ".opus")
 
 def get_episode_number(filename):
     """
-    استخراج رقم الحلقة بذكاء:
-    - يفضّل صيغة E100 / EP100 / Episode 100
+    استخراج رقم الحلقة بذكاء
+    - يفضّل صيغة E100  EP100  Episode 100
     - ثم الرقم في بداية الاسم (1. 2. 10. 09-)
     - ثم أكبر رقم يظهر
     """
-    name = re.sub(r"\.(mp4|mkv|webm|avi|mov|m4v|ts|flv|mp3|m4a|ogg|flac|wav|aac|opus|ia\.mp4)$", "", filename, flags=re.I)
+    name = re.sub(
+        r"\.(mp4|mkv|webm|avi|mov|m4v|ts|flv|mp3|m4a|ogg|flac|wav|aac|opus|ia\.mp4)$",
+        "",
+        filename,
+        flags=re.I,
+    )
     name = name.strip()
 
     # 1) صيغة E100 أو EP100 أو Episode 100 أو Ep 100
-    match = re.search(r'(?:EP?|Episode)\s*0*(\d+)', name, re.IGNORECASE)
+    match = re.search(r"(?:EP|Episode|Ep)\s*0*(\d+)", name, re.IGNORECASE)
     if match:
         return int(match.group(1))
 
-    # 2) رقم في بداية الاسم مثل: 1. أو 10- أو 001_ أو 09-
-    match = re.match(r'^(\d+)[\.\-\s_]*', name)
+    # 2) رقم في بداية الاسم مثل 1. أو 10- أو 001_ أو 09-
+    match = re.match(r"^(\d+)[.\-\s_]", name)
     if match:
         return int(match.group(1))
 
     # 3) أي رقم آخر (نأخذ الأكبر عادةً يكون رقم الحلقة)
-    numbers = re.findall(r'\d+', name)
+    numbers = re.findall(r"\d+", name)
     if numbers:
         return max(int(n) for n in numbers)
     return 0
@@ -214,6 +226,15 @@ def is_special_item(ident, title):
     return False
 
 
+def is_sort_by_mtime(title):
+    """هل هذه القائمة تُرتّب حسب تاريخ الإضافة؟"""
+    t = (title or "").lower()
+    for key in SORT_BY_MTIME_TITLES:
+        if key.lower() in t:
+            return True
+    return False
+
+
 def has_trailing_paren_number(files):
     """يتحقق إذا كانت أغلب الملفات تنتهي برقم بين قوسين مثل (1) أو (28)"""
     if not files:
@@ -221,8 +242,13 @@ def has_trailing_paren_number(files):
     count = 0
     for f in files:
         name = f.get("name", "")
-        base = re.sub(r"\.(mp4|mkv|webm|avi|mov|m4v|ts|flv|mp3|m4a|ogg|flac|wav|aac|opus|ia\.mp4)$", "", name, flags=re.I)
-        if re.search(r'\(\d+\)\s*$', base):
+        base = re.sub(
+            r"\.(mp4|mkv|webm|avi|mov|m4v|ts|flv|mp3|m4a|ogg|flac|wav|aac|opus|ia\.mp4)$",
+            "",
+            name,
+            flags=re.I,
+        )
+        if re.search(r"\(\d+\)\s*$", base):
             count += 1
     return count >= max(1, len(files) * 0.5)
 
@@ -234,47 +260,74 @@ def has_leading_number(files):
     count = 0
     for f in files:
         name = f.get("name", "")
-        base = re.sub(r"\.(mp4|mkv|webm|avi|mov|m4v|ts|flv|mp3|m4a|ogg|flac|wav|aac|opus|ia\.mp4)$", "", name, flags=re.I)
-        if re.match(r'^\d+[\.\-\s_]', base):
+        base = re.sub(
+            r"\.(mp4|mkv|webm|avi|mov|m4v|ts|flv|mp3|m4a|ogg|flac|wav|aac|opus|ia\.mp4)$",
+            "",
+            name,
+            flags=re.I,
+        )
+        if re.match(r"^\d+[.\-\s_]", base):
             count += 1
     return count >= max(1, len(files) * 0.5)
 
 
 def natural_key(s):
-    """ترتيب طبيعي: الأرقام تُعامل كأرقام وليس كنص"""
-    return [int(text) if text.isdigit() else text.lower()
-            for text in re.split(r'(\d+)', s)]
+    """ترتيب طبيعي الأرقام تُعامل كأرقام وليس كنص"""
+    return [
+        int(text) if text.isdigit() else text.lower()
+        for text in re.split(r"(\d+)", s)
+    ]
 
 
 def clean_name_normal(filename):
-    name = re.sub(r"\.(mp4|mkv|webm|avi|mov|m4v|ts|flv|mp3|m4a|ogg|flac|wav|aac|opus|ia\.mp4)$", "", filename, flags=re.I)
-    name = re.sub(r"^\d+[\.\-]?\s*", "", name)
+    name = re.sub(
+        r"\.(mp4|mkv|webm|avi|mov|m4v|ts|flv|mp3|m4a|ogg|flac|wav|aac|opus|ia\.mp4)$",
+        "",
+        filename,
+        flags=re.I,
+    )
+    name = re.sub(r"^\d+[.\-]\s*", "", name)
     name = re.sub(r"^HE-\d+-", "", name)
     name = re.sub(r"^\d{4,}-", "", name)
     name = re.sub(r"\s*\d{3,4}p\b", "", name, flags=re.I)
-    name = re.sub(r"\s*(WEB-?DL|BluRay|BRRip|HDRip|x264|h264|AAC|HEVC)\b", "", name, flags=re.I)
+    name = re.sub(
+        r"\s*(WEB-DL|BluRay|BRRip|HDRip|x264|h264|AAC|HEVC)\b",
+        "",
+        name,
+        flags=re.I,
+    )
     name = re.sub(r"\s*\(\d+\)\s*$", "", name)
     name = re.sub(r"\s+\d{4}\s*$", "", name)
     name = re.sub(r"\s+\d+$", "", name)
     name = re.sub(r"\s+", " ", name).strip()
-    name = re.sub(r"[_\-\s\.]+$", "", name)
+    name = re.sub(r"[_\-\s.]+$", "", name)
     return name or filename
 
 
 def clean_name_special(filename):
-    name = re.sub(r"\.(mp4|mkv|webm|avi|mov|m4v|ts|flv|mp3|m4a|ogg|flac|wav|aac|opus|ia\.mp4)$", "", filename, flags=re.I)
+    name = re.sub(
+        r"\.(mp4|mkv|webm|avi|mov|m4v|ts|flv|mp3|m4a|ogg|flac|wav|aac|opus|ia\.mp4)$",
+        "",
+        filename,
+        flags=re.I,
+    )
     ep_num = get_episode_number(name)
-    name = re.sub(r"^\d+[\.\-]?\s*", "", name)
+    name = re.sub(r"^\d+[.\-]\s*", "", name)
     name = re.sub(r"^HE-\d+-", "", name)
     name = re.sub(r"^\d{4,}-", "", name)
     name = re.sub(r"\s*\d{3,4}p\b", "", name, flags=re.I)
-    name = re.sub(r"\s*(WEB-?DL|BluRay|BRRip|HDRip|x264|h264|AAC|HEVC|HD)\b", "", name, flags=re.I)
+    name = re.sub(
+        r"\s*(WEB-DL|BluRay|BRRip|HDRip|x264|h264|AAC|HEVC|HD)\b",
+        "",
+        name,
+        flags=re.I,
+    )
     name = re.sub(r"\s*\(\d+\)\s*$", "", name)
     name = re.sub(r"\s+\d{4}\s*$", "", name)
     name = re.sub(r"\s+\d+$", "", name)
     name = re.sub(r"\s*פרק\s*$", "", name)
     name = re.sub(r"\s+", " ", name).strip()
-    name = re.sub(r"[_\-\s\.]+$", "", name)
+    name = re.sub(r"[_\-\s.]+$", "", name)
     if ep_num > 0:
         return f"{ep_num:03d} - {name}" if name else f"{ep_num:03d}"
     return name or filename
@@ -282,21 +335,31 @@ def clean_name_special(filename):
 
 def clean_name_keep(filename):
     """تنظيف خفيف مع الإبقاء على الرقم بين قوسين في النهاية"""
-    name = re.sub(r"\.(mp4|mkv|webm|avi|mov|m4v|ts|flv|mp3|m4a|ogg|flac|wav|aac|opus|ia\.mp4)$", "", filename, flags=re.I)
-    name = re.sub(r"^\d+[\.\-]?\s*", "", name)
+    name = re.sub(
+        r"\.(mp4|mkv|webm|avi|mov|m4v|ts|flv|mp3|m4a|ogg|flac|wav|aac|opus|ia\.mp4)$",
+        "",
+        filename,
+        flags=re.I,
+    )
+    name = re.sub(r"^\d+[.\-]\s*", "", name)
     name = re.sub(r"^HE-\d+-", "", name)
     name = re.sub(r"^\d{4,}-", "", name)
     name = re.sub(r"\s*\d{3,4}p\b", "", name, flags=re.I)
-    name = re.sub(r"\s*(WEB-?DL|BluRay|BRRip|HDRip|x264|h264|AAC|HEVC|HD)\b", "", name, flags=re.I)
+    name = re.sub(
+        r"\s*(WEB-DL|BluRay|BRRip|HDRip|x264|h264|AAC|HEVC|HD)\b",
+        "",
+        name,
+        flags=re.I,
+    )
     # لا نحذف (رقم) ولا الرقم في النهاية
     name = re.sub(r"\s+", " ", name).strip()
-    name = re.sub(r"[_\-\s\.]+$", "", name)
+    name = re.sub(r"[_\-\s.]+$", "", name)
     return name or filename
 
 
 def get_list_type(title):
     t = title.lower()
-    # نفحص المجموعات الأخرى أولاً حتى لا يسرق "فؤاد الودودي" العناوين
+    # نفحص المجموعات الأخرى أولاً حتى لا يسرق فؤاد الودودي العناوين
     for key in NATURE_ORDER:
         if key.lower() in t:
             return "nature"
@@ -317,7 +380,7 @@ def get_list_type(title):
     for key in CARTOON_ORDER:
         if key.lower() in t:
             return "cartoon"
-    # القرآن في الأخير (حتى لا يلتقط العناوين التي تحتوي "فؤاد الودودي")
+    # القرآن في الأخير (حتى لا يلتقط العناوين التي تحتوي فؤاد الودودي)
     for key in QURAN_ORDER:
         if key.lower() in t:
             return "quran"
@@ -351,15 +414,25 @@ def get_files(meta):
     for f in files:
         name = f.get("name", "")
         lower = name.lower()
-        if any(x in lower for x in ["thumb", ".jpg", ".png", ".gif", ".xml", ".json", ".txt", ".srt", ".vtt"]):
+        if any(
+            x in lower
+            for x in ["thumb", ".jpg", ".png", ".gif", ".xml", ".json", ".txt", ".srt", ".vtt"]
+        ):
             continue
-        if "/thumbs/" in lower:
+        if "thumbs" in lower:
             continue
-        is_video = any(lower.endswith(ext) for ext in VIDEO_EXTS) or lower.endswith(".ia.mp4")
+        is_video = any(lower.endswith(ext) for ext in VIDEO_EXTS) or lower.endswith(
+            ".ia.mp4"
+        )
         is_audio = any(lower.endswith(ext) for ext in AUDIO_EXTS)
         if not (is_video or is_audio):
             continue
-        base = re.sub(r"(\.ia)?\.(mp4|mkv|webm|avi|mov|m4v|ts|flv|mp3|m4a|ogg|flac|wav|aac|opus)$", "", name, flags=re.I)
+        base = re.sub(
+            r"(\.ia)?\.(mp4|mkv|webm|avi|mov|m4v|ts|flv|mp3|m4a|ogg|flac|wav|aac|opus)$",
+            "",
+            name,
+            flags=re.I,
+        )
         score = get_quality_score(f)
         if base not in candidates or score > candidates[base].get("_score", -1):
             f["_score"] = score
@@ -375,14 +448,17 @@ def main():
     print("Fetching items list...")
     search_url = (
         "https://archive.org/advancedsearch.php?"
-        + urllib.parse.urlencode({
-            "q": f'uploader:"{UPLOADER}" AND (mediatype:movies OR mediatype:audio)',
-            "fl[]": ["identifier", "title", "mediatype"],
-            "rows": 300,
-            "page": 1,
-            "output": "json",
-            "sort[]": "publicdate desc",
-        }, doseq=True)
+        + urllib.parse.urlencode(
+            {
+                "q": f'uploader:{UPLOADER} AND (mediatype:movies OR mediatype:audio)',
+                "fl[]": ["identifier", "title", "mediatype"],
+                "rows": 300,
+                "page": 1,
+                "output": "json",
+                "sort[]": "publicdate desc",
+            },
+            doseq=True,
+        )
     )
     with urllib.request.urlopen(search_url, timeout=60) as r:
         data = json.load(r)
@@ -426,8 +502,17 @@ def main():
     middle_items.sort(key=lambda x: get_order(x.get("title", ""), MIDDLE_ORDER))
     cartoon_items.sort(key=lambda x: get_order(x.get("title", ""), CARTOON_ORDER))
 
-    # الترتيب النهائي: عادي → حياة طبيعية → تاريخ → مغربي → إسرائيلي → وسط → رسوم متحركة → قرآن (الأخيرة)
-    final_items = normal_items + nature_items + history_items + moroccan_items + israeli_items + middle_items + cartoon_items + quran_items
+    # الترتيب النهائي عادي → حياة طبيعية → تاريخ → مغربي → إسرائيلي → وسط → رسوم متحركة → قرآن (الأخيرة)
+    final_items = (
+        normal_items
+        + nature_items
+        + history_items
+        + moroccan_items
+        + israeli_items
+        + middle_items
+        + cartoon_items
+        + quran_items
+    )
 
     lines = ["#EXTM3U"]
     total = 0
@@ -436,26 +521,35 @@ def main():
     for item in final_items:
         ident = item["identifier"]
         title = (item.get("title") or ident).replace('"', "'")
-        print(f"  Processing: {title[:60]}...")
+        print(f"  Processing {title[:60]}...")
 
         try:
             meta_url = f"https://archive.org/metadata/{ident}"
             with urllib.request.urlopen(meta_url, timeout=45) as r:
                 meta = json.load(r)
         except Exception as e:
-            print(f"    SKIP: {e}")
+            print(f"    SKIP {e}")
             continue
 
         files = get_files(meta)
         if not files:
-            print(f"    → no media files")
+            print("    → no media files")
             continue
 
         is_special = is_special_item(ident, title)
-        is_keep = (not is_special) and has_trailing_paren_number(files)
-        is_leading = (not is_special) and (not is_keep) and has_leading_number(files)
+        is_mtime = is_sort_by_mtime(title)
+        is_keep = (not is_special) and (not is_mtime) and has_trailing_paren_number(files)
+        is_leading = (
+            (not is_special)
+            and (not is_mtime)
+            and (not is_keep)
+            and has_leading_number(files)
+        )
 
-        if is_special:
+        if is_mtime:
+            # ترتيب حسب تاريخ الإضافة (mtime) — الأقدم أولاً، الجديدة في الآخر
+            files.sort(key=lambda x: int(x.get("mtime", 0) or 0))
+        elif is_special:
             files.sort(key=lambda x: (get_episode_number(x["name"]), x["name"].lower()))
         elif is_keep:
             # ترتيب طبيعي + الإبقاء على الرقم بين قوسين
@@ -468,7 +562,9 @@ def main():
 
         groups += 1
         list_type = get_list_type(title)
-        if is_keep:
+        if is_mtime:
+            keep_flag = "MTIME"
+        elif is_keep:
             keep_flag = "KEEP"
         elif is_leading:
             keep_flag = "LEADING"
@@ -488,7 +584,9 @@ def main():
                 ep = clean_name_normal(fname)
 
             url = f"https://archive.org/download/{ident}/" + urllib.parse.quote(fname)
-            lines.append(f'#EXTINF:-1 tvg-name="{ep}" tvg-logo="{logo}" group-title="{title}",{ep}')
+            lines.append(
+                f'#EXTINF:-1 tvg-name="{ep}" tvg-logo="{logo}" group-title="{title}",{ep}'
+            )
             lines.append(url)
             total += 1
 
